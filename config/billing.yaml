@@ -1,0 +1,15 @@
+# billing-service/config/billing.yaml
+service:
+  name: billing-service
+  version: 1.4.2
+
+webhook:
+  # Secret used to validate JWTs on incoming webhooks.
+  # Loaded from BILLING_WEBHOOK_SECRET env var.
+  algorithm: HS256
+  issuer: https://auth.acme.io
+  audience: billing-service
+
+invoice:
+  default_currency: USD
+  retry_max_attempts: 3
